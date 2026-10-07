@@ -20,6 +20,18 @@ Single-page personal portfolio for **Ken Reymart Añabieza**, an AI Automation D
 ### Page sections (in order, each a `<section id>`)
 `nav` → `hero` → `about` → `results` → `tools` (Tools & Platforms tiles) → `projects` (filterable grid) → `case-studies` → `services` → `clients` (logo strip) → `experience` → `education` → `contact` → `footer`. The content sections are wrapped in a `<main id="main">` landmark; there's a visually-hidden skip link.
 
+## Motion layer (added 2026-10-07)
+
+Vanilla CSS/JS only, no libraries. Both pages follow the same rules:
+- **Reveal:** `.fade-in` for single blocks; `.stagger` on grids/lists (children rise in sequence, `--i` set by JS, capped at 6). Hidden states only apply under `html.js`, so no-JS visitors see everything.
+- **Animate `translate`, not `transform`, in reveal keyframes.** Hover lifts use `transform`; a `transform` keyframe with `fill: both` would freeze them.
+- **`applyView(animateFrom)`** replays the card entrance: `0` = all shown cards (filter click), `VISIBLE_LIMIT` = only cards added by "Show all", omitted = no animation.
+- **Counters** (`.hero-stat-value`, `.result-value`, `.exp-years`): the real value stays in the HTML; JS counts up to it. Values under 3 (e.g. `<1 min`) are left alone.
+- **Spotlight** (`.spot`, added by JS on fine pointers only), **border beam** (`.beam`, contact card and intro player, uses `@property --angle`), **marquee** (track is cloned by JS with `aria-hidden`), **About workflow diagram** (inline SVG, packets use `pathLength="100"`).
+- `data-pause-offscreen` pauses an element's looping animations while it is off screen.
+- `prefers-reduced-motion: reduce` lands everything in its final state with no loops. Keep that block in sync when adding motion.
+- `@view-transition { navigation: auto; }` on both pages gives a cross-fade between the portfolio and `/intro/`.
+
 ## Projects grid (the part most often edited)
 
 Filter chips (`.filter-btn[data-filter]`) toggle visibility of project cards (`.project-card[data-category]`) via the inline JS at the bottom. **Progressive reveal:** only the first `VISIBLE_LIMIT` (9) cards of the current selection render; `#showMoreBtn` expands to the full set and back. One `applyView()` owns both filtering and the cap, so never set `card.style.display` from anywhere else. Besides `data-category`, `applyView()` also matches a space-separated `data-stack` attribute; the **Full-Stack** chip (`data-filter="fullstack"`) uses it to surface web/app projects across categories without moving them out of their primary category. Picking a filter resets to collapsed, and the button hides itself whenever the selection is 9 or fewer. This exists because 38 cards is a single ~43,000px column on a phone. **Order positioning: Claude Code, GoHighLevel, Voice AI, n8n, Make.com, Zapier, Agentic AI, MCP, Python, then Hermes Agent and OpenClaw last. This applies to the Tech Stack tiles, the filter chips, and the card order (grouped by category in that same sequence). The Tech Stack and chips also include a Full-Stack Development entry right after Python (before Hermes), but Full-Stack is a cross-cutting `data-stack` filter with no card group of its own.**

@@ -22,73 +22,260 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
 
     <style>
         :root {
             --bg-dark: #0a0a1a;
+            --bg-darker: #050510;
             --bg-card: #111127;
             --primary: #3b82f6;
+            --green: #10b981;
             --text-white: #ffffff;
             --text-light: #cbd5e1;
             --text-muted: #94a3b8;
             --border: #1e293b;
             --gradient-1: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @view-transition { navigation: auto; }
+
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-dark);
-            background-image: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.12), transparent 60%);
             color: var(--text-white);
             min-height: 100vh;
             line-height: 1.6;
+            overflow-x: hidden;
         }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== BACKDROP: aurora, panning grid, static grain ===== */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .backdrop .orb {
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            will-change: transform;
+        }
+        .backdrop .o1 {
+            top: -30vmax;
+            left: -20vmax;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.30), transparent 62%);
+            animation: drift-a 24s ease-in-out infinite alternate;
+        }
+        .backdrop .o2 {
+            top: -22vmax;
+            right: -26vmax;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.24), transparent 62%);
+            animation: drift-b 28s ease-in-out infinite alternate;
+        }
+        .backdrop .o3 {
+            bottom: -38vmax;
+            left: 15%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 62%);
+            animation: drift-c 32s ease-in-out infinite alternate;
+        }
+        @keyframes drift-a { to { transform: translate(18vw, 16vh) scale(1.15); } }
+        @keyframes drift-b { to { transform: translate(-16vw, 22vh) scale(0.9); } }
+        @keyframes drift-c { to { transform: translate(-10vw, -20vh) scale(1.2); } }
+
+        .backdrop .grid {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 10%, transparent 75%);
+        }
+        .backdrop .grid::before {
+            content: '';
+            position: absolute;
+            inset: -60px 0 0 -60px;
+            background-image:
+                linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: grid-pan 8s linear infinite;
+        }
+        @keyframes grid-pan { to { transform: translate(60px, 60px); } }
+
+        .backdrop .grain {
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ===== LAYOUT ===== */
         main {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 56px 16px 64px;
         }
-        header { text-align: center; margin-bottom: 32px; }
+
+        header { text-align: center; margin-bottom: 36px; }
+
         .label {
-            display: inline-block;
-            padding: 6px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 16px;
             border-radius: 999px;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(17, 17, 39, 0.6);
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(59, 130, 246, 0.25);
-            color: var(--primary);
-            font-size: 0.78em;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-        h1 {
-            font-size: clamp(1.9em, 5vw, 2.8em);
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.15;
-        }
-        .role {
-            margin-top: 10px;
             color: var(--text-light);
-            font-size: 1.05em;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .label .rec {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+        .label .rec::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #ef4444;
+            animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        .label .sep { color: var(--primary); }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2.6); opacity: 0; }
+        }
+
+        h1 {
+            font-size: clamp(2em, 5.5vw, 3.2em);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+        h1 .w {
+            display: inline-block;
+            animation: word-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+        }
+
+        .role {
+            margin-top: 12px;
+            font-size: 1.08em;
+            animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
         }
         .role strong {
-            background: var(--gradient-1);
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+            background-size: 300% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             font-weight: 700;
+            animation: gradient-flow 9s linear infinite;
         }
-        .video-frame {
-            border-radius: 16px;
+        @keyframes gradient-flow { to { background-position: 150% 0; } }
+
+        @keyframes word-in {
+            from { opacity: 0; filter: blur(12px); transform: translateY(0.35em); }
+            to { opacity: 1; filter: none; transform: none; }
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ===== PLAYER ===== */
+        .stage {
+            position: relative;
+            animation: stage-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+        }
+        @keyframes stage-in {
+            from { opacity: 0; transform: translateY(28px) scale(0.97); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* Ambient glow: the poster at first, then live frames sampled from the video */
+        .ambient {
+            position: absolute;
+            inset: 4% 2%;
+            z-index: 0;
+            border-radius: 40px;
+            background: url("../assets/video/intro-poster.jpg?v=1") center / cover no-repeat;
+            filter: blur(60px) saturate(1.5);
+            opacity: 0.55;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+        .ambient canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .ambient.live canvas { opacity: 1; }
+
+        .player {
+            position: relative;
+            z-index: 1;
+            border-radius: 20px;
             overflow: hidden;
-            border: 1px solid var(--border);
             background: var(--bg-card);
-            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 90px -30px rgba(59, 130, 246, 0.5);
         }
+
+        /* Border beam that travels around the frame */
+        .player::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(from var(--angle), transparent 0 60%, #06b6d4 75%, #3b82f6 85%, #8b5cf6 95%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: beam-spin 5s linear infinite;
+            pointer-events: none;
+            transition: opacity 0.6s;
+        }
+        .player.playing::after { opacity: 0; }
+        @keyframes beam-spin { to { --angle: 360deg; } }
+
         video {
             display: block;
             width: 100%;
@@ -96,59 +283,270 @@
             aspect-ratio: 16 / 9;
             background: #000;
         }
+
+        /* Play facade over the poster */
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            border: 0;
+            cursor: pointer;
+            color: var(--text-white);
+            font-family: inherit;
+            background: radial-gradient(circle at 50% 50%, rgba(5, 5, 16, 0.15), rgba(5, 5, 16, 0.55));
+            transition: opacity 0.45s ease, visibility 0.45s;
+        }
+        .play-overlay[hidden] { display: flex; opacity: 0; visibility: hidden; pointer-events: none; }
+        .play-overlay:focus-visible { outline: 3px solid var(--primary); outline-offset: -6px; }
+
+        .play-btn {
+            position: relative;
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--gradient-1);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .play-btn::before,
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(96, 165, 250, 0.7);
+            animation: ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+        }
+        .play-btn::after { animation-delay: 1.2s; }
+        .play-btn svg { margin-left: 5px; }
+        .play-overlay:hover .play-btn { transform: scale(1.1); }
+        @keyframes ring {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.9); opacity: 0; }
+        }
+
+        .play-text {
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(5, 5, 16, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        /* ===== ACTIONS ===== */
         .actions {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 12px;
-            margin-top: 32px;
+            margin-top: 40px;
+            animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
         }
         .btn {
-            padding: 13px 28px;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            padding: 14px 30px;
             border-radius: 10px;
             font-weight: 600;
             font-size: 0.98em;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-position 0.6s, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-        .btn-primary { background: var(--gradient-1); color: white; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35); }
-        .btn-secondary { border: 1px solid var(--border); color: var(--text-white); }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #3b82f6 100%);
+            background-size: 200% 200%;
+            color: white;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: translateX(-130%) skewX(-20deg);
+            animation: shine 5s ease-in-out 2s infinite;
+            pointer-events: none;
+        }
+        @keyframes shine {
+            0%, 70% { transform: translateX(-130%) skewX(-20deg); }
+            100% { transform: translateX(330%) skewX(-20deg); }
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background-position: 100% 0;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35), 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text-white);
+            background: rgba(10, 10, 26, 0.4);
+            backdrop-filter: blur(6px);
+        }
         .btn-secondary:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+        /* ===== STACK MARQUEE ===== */
+        .marquee-band {
+            margin-top: 48px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+            animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+        }
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+        .marquee-band:hover .marquee { animation-play-state: paused; }
+        .marquee-track {
+            display: flex;
+            flex-shrink: 0;
+            gap: 36px;
+            padding-right: 36px;
+            list-style: none;
+        }
+        .marquee-track li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .marquee-track li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: var(--c, var(--primary));
+            box-shadow: 0 0 10px var(--c, var(--primary));
+            transform: rotate(45deg);
+        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* ===== CONTACT ===== */
         .contact {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 22px;
-            margin-top: 28px;
+            gap: 8px 26px;
+            margin-top: 32px;
             font-size: 0.92em;
+            animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both;
         }
-        .contact a { color: var(--text-muted); text-decoration: none; }
+        .contact a {
+            position: relative;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 1px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
         .contact a:hover { color: var(--text-white); }
+        .contact a:hover::after { transform: scaleX(1); transform-origin: left; }
+
         @media (max-width: 480px) {
             main { padding-top: 40px; }
             .btn { width: 100%; text-align: center; }
+            .play-btn { width: 72px; height: 72px; }
+            .play-btn svg { width: 26px; height: 26px; }
+            .play-text { font-size: 0.82em; }
+        }
+
+        /* Everything lands in its final state, nothing loops */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                animation-delay: 0s !important;
+                transition-duration: 0.01ms !important;
+            }
+            .backdrop .orb, .backdrop .grid::before, .player::after,
+            .play-btn::before, .play-btn::after, .btn-primary::after,
+            .label .rec::after, .marquee { animation: none !important; }
+            .btn-primary::after, .play-btn::before, .play-btn::after { display: none; }
+            .marquee { width: auto; justify-content: center; }
+            .marquee-track { flex-wrap: wrap; justify-content: center; row-gap: 12px; padding: 0 12px; }
+            .marquee-track[aria-hidden="true"] { display: none; }
+            .marquee-band { -webkit-mask-image: none; mask-image: none; }
         }
     </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <div class="grid"></div>
+    <div class="grain"></div>
+</div>
+
 <main>
     <header>
-        <div class="label">Intro Video</div>
-        <h1>Ken Reymart A&ntilde;abieza</h1>
+        <div class="label"><span class="rec" aria-hidden="true"></span>Intro Video <span class="sep" aria-hidden="true">&#183;</span> About 3 min</div>
+        <h1 id="name">Ken Reymart A&ntilde;abieza</h1>
         <p class="role"><strong>AI Automation, AI Agents &amp; Full-Stack Developer</strong></p>
     </header>
 
-    <div class="video-frame">
-        <video controls playsinline preload="metadata" poster="../assets/video/intro-poster.jpg?v=1" aria-label="Intro video from Ken A&ntilde;abieza">
-            <source src="../assets/video/intro.mp4?v=1" type="video/mp4">
-            Your browser can't play this video. <a href="../assets/video/intro.mp4">Download the intro video</a>.
-        </video>
+    <div class="stage">
+        <div class="ambient" id="ambient" aria-hidden="true"><canvas id="ambientCanvas" width="32" height="18"></canvas></div>
+        <div class="player" id="player">
+            <video id="introVideo" controls playsinline preload="metadata" poster="../assets/video/intro-poster.jpg?v=1" aria-label="Intro video from Ken A&ntilde;abieza">
+                <source src="../assets/video/intro.mp4?v=1" type="video/mp4">
+                Your browser can't play this video. <a href="../assets/video/intro.mp4">Download the intro video</a>.
+            </video>
+            <button class="play-overlay" id="playOverlay" type="button" aria-label="Play the intro video" hidden>
+                <span class="play-btn" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+                </span>
+                <span class="play-text" id="playText">Watch my 3 minute intro</span>
+            </button>
+        </div>
     </div>
 
     <div class="actions">
         <a href="../" class="btn btn-primary">View My Portfolio</a>
         <a href="https://wa.me/639289346203" class="btn btn-secondary" target="_blank" rel="noopener">Message Me on WhatsApp</a>
+    </div>
+
+    <div class="marquee-band">
+        <div class="marquee">
+            <ul class="marquee-track" aria-label="Tech stack">
+                <li style="--c:#d97745">Claude Code</li>
+                <li style="--c:#64b5f6">GoHighLevel</li>
+                <li style="--c:#34d399">Voice AI</li>
+                <li style="--c:#ff6d5a">n8n</li>
+                <li style="--c:#b07ce8">Make.com</li>
+                <li style="--c:#ff7a3d">Zapier</li>
+                <li style="--c:#a78bfa">Agentic AI</li>
+                <li style="--c:#fbbf24">MCP</li>
+                <li style="--c:#f9a8d4">RAG</li>
+                <li style="--c:#5ba0d4">Python</li>
+                <li style="--c:#f1f5f9">Next.js</li>
+                <li style="--c:#5eead4">FastAPI</li>
+            </ul>
+        </div>
     </div>
 
     <nav class="contact" aria-label="Contact">
@@ -157,5 +555,95 @@
         <a href="https://github.com/kenanabieza" target="_blank" rel="noopener">GitHub</a>
     </nav>
 </main>
+
+<script>
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// Name: staggered blur-in per word
+const nameEl = document.getElementById('name');
+if (!reduceMotion) {
+    const words = nameEl.textContent.trim().split(/\s+/);
+    nameEl.setAttribute('aria-label', nameEl.textContent.trim());
+    nameEl.innerHTML = '';
+    words.forEach((word, i) => {
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.setAttribute('aria-hidden', 'true');
+        w.textContent = word;
+        w.style.setProperty('--i', i);
+        nameEl.appendChild(w);
+        if (i < words.length - 1) nameEl.appendChild(document.createTextNode(' '));
+    });
+}
+
+// Play facade: native controls stay in the HTML for no-JS visitors,
+// and come back as soon as the video starts.
+const video = document.getElementById('introVideo');
+const player = document.getElementById('player');
+const overlay = document.getElementById('playOverlay');
+const playText = document.getElementById('playText');
+video.removeAttribute('controls');
+overlay.hidden = false;
+
+overlay.addEventListener('click', () => {
+    video.controls = true;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+    video.focus();
+});
+video.addEventListener('play', () => {
+    video.controls = true;
+    overlay.hidden = true;
+    player.classList.add('playing');
+});
+video.addEventListener('ended', () => {
+    playText.textContent = 'Watch again';
+    overlay.setAttribute('aria-label', 'Replay the intro video');
+    overlay.hidden = false;
+    player.classList.remove('playing');
+});
+
+// Ambient glow: sample a tiny frame a few times a second while playing
+const ambient = document.getElementById('ambient');
+const canvas = document.getElementById('ambientCanvas');
+const ctx = canvas.getContext('2d');
+let ambientTimer = null;
+function sampleFrame() {
+    try { ctx.drawImage(video, 0, 0, canvas.width, canvas.height); } catch (e) { /* frame not ready */ }
+}
+if (!reduceMotion) {
+    video.addEventListener('play', () => {
+        ambient.classList.add('live');
+        clearInterval(ambientTimer);
+        sampleFrame();
+        ambientTimer = setInterval(sampleFrame, 180);
+    });
+    ['pause', 'ended'].forEach(ev => video.addEventListener(ev, () => clearInterval(ambientTimer)));
+    video.addEventListener('seeked', sampleFrame);
+}
+
+// Duplicate the marquee track so the loop is seamless (the copy is hidden from AT)
+document.querySelectorAll('.marquee').forEach(m => {
+    const track = m.querySelector('.marquee-track');
+    const clone = track.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.removeAttribute('aria-label');
+    m.appendChild(clone);
+});
+
+// Magnetic buttons
+if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('pointermove', e => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            btn.style.translate = (dx * 0.2).toFixed(1) + 'px ' + (dy * 0.3).toFixed(1) + 'px';
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.translate = ''; });
+    });
+}
+</script>
 </body>
 </html>
