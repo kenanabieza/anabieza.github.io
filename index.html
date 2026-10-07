@@ -381,30 +381,6 @@
             to { opacity: 1; filter: none; translate: none; }
         }
 
-        /* Badge with a vertically rotating word */
-        .hero-badge .rotator {
-            display: inline-block;
-            position: relative;
-            height: 1.5em;
-            overflow: hidden;
-            vertical-align: bottom;
-            color: var(--text-white);
-            font-weight: 600;
-            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .hero-badge .rotator span {
-            display: block;
-            height: 1.5em;
-            line-height: 1.5em;
-            white-space: nowrap;
-            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s;
-        }
-
-        .hero-badge .rotator span.out { transform: translateY(-100%); opacity: 0; }
-        .hero-badge .rotator span.in { transform: translateY(100%); opacity: 0; }
-        .hero-badge .rotator span:not(:first-child) { position: absolute; top: 0; left: 0; }
-
         .hero-subtitle {
             font-size: clamp(1.05em, 2vw, 1.25em);
             color: var(--text-muted);
@@ -667,16 +643,6 @@
             transform-origin: bottom;
         }
         .result-bars span:last-child { background: var(--gradient-1); box-shadow: 0 0 24px rgba(59, 130, 246, 0.35); }
-        .result-bars small {
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.68em;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
         .js .result-bars span { transform: scaleY(0); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s; }
         .js .result-bars span:last-child { transition-delay: 0.65s; }
         .js .results-grid.visible .result-bars span { transform: none; }
@@ -1638,25 +1604,6 @@
         .flow-head i:nth-child(1) { background: #f87171; }
         .flow-head i:nth-child(2) { background: #fbbf24; }
         .flow-head i:nth-child(3) { background: #34d399; margin-right: 8px; }
-        .flow-live {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 10px;
-            border-radius: 50px;
-            background: rgba(16, 185, 129, 0.12);
-            color: #34d399;
-            font-weight: 500;
-        }
-        .flow-live::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-            animation: pulse 1.4s infinite;
-        }
         .flow-svg { display: block; width: 100%; height: auto; }
         .flow-svg .node > rect:first-child { fill: #0d0d22; stroke: #1e293b; }
         .flow-svg .node .title { fill: #f1f5f9; font: 600 13px Inter, sans-serif; }
@@ -1699,18 +1646,6 @@
             35% { opacity: 0.8; }
             70%, 100% { transform: scale(1.18, 1.5); opacity: 0; }
         }
-        .flow-foot {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 18px;
-            padding: 14px 18px;
-            border-top: 1px solid var(--border);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74em;
-            color: var(--text-muted);
-        }
-        .flow-foot span::before { content: '\2713'; color: var(--green); margin-right: 6px; }
-
         /* Pause looping animations while their section is off screen */
         .is-offscreen,
         .is-offscreen *,
@@ -1832,10 +1767,6 @@
     <div class="hero-grain" aria-hidden="true"></div>
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="hero-content">
-        <div class="hero-badge">
-            <span class="dot"></span>
-            <span>Available for <span class="sr-only">AI automation, voice AI, MCP, RAG, and full-stack projects</span><span class="rotator" id="heroRotator" aria-hidden="true"><span>AI automation</span></span></span>
-        </div>
         <h1>I Build <span class="gradient-text">AI Automations, Agents &amp; Full-Stack Apps</span> That Scale Businesses</h1>
         <p class="hero-subtitle">
             I help businesses eliminate manual work, cut costs, and scale operations with AI integration:
@@ -1914,10 +1845,10 @@
             </p>
         </div>
 
-        <!-- Live workflow diagram: packets travel from the trigger through the agent to each action -->
+        <!-- Animated diagram: packets travel between the tools already listed on this page -->
         <div class="flow-card fade-in" data-pause-offscreen>
-            <div class="flow-head" aria-hidden="true"><i></i><i></i><i></i>lead-intake.workflow<span class="flow-live">live</span></div>
-            <svg class="flow-svg" viewBox="0 0 520 330" role="img" aria-label="Animated workflow diagram: a new lead webhook triggers a Claude AI agent, which updates the GoHighLevel CRM, starts a voice AI call, and posts a Slack alert.">
+            <div class="flow-head" aria-hidden="true"><i></i><i></i><i></i></div>
+            <svg class="flow-svg" viewBox="0 0 520 330" role="img" aria-label="Animated diagram connecting n8n to Claude Code, and Claude Code to GoHighLevel, Voice AI, and Zapier.">
                 <defs>
                     <linearGradient id="packetGrad" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0" stop-color="#22d3ee"/>
@@ -1939,45 +1870,38 @@
                 <path class="packet" pathLength="100" d="M336 165 H376" style="animation-delay:1.45s"/>
                 <path class="packet" pathLength="100" d="M336 165 C356 165 352 270 376 270" style="animation-delay:1.55s"/>
 
-                <!-- trigger -->
+                <!-- source -->
                 <g class="node">
                     <rect x="14" y="131" width="136" height="68" rx="12"/>
-                    <rect x="28" y="147" width="10" height="10" rx="3" fill="#ff6d5a"/>
-                    <text class="title" x="46" y="157">Webhook</text>
-                    <text class="sub" x="28" y="181">new lead in</text>
+                    <rect x="30" y="160" width="10" height="10" rx="3" fill="#ff6d5a"/>
+                    <text class="title" x="48" y="170">n8n</text>
                 </g>
 
-                <!-- agent -->
+                <!-- hub -->
                 <rect class="halo" x="196" y="125" width="140" height="80" rx="14" style="animation-delay:0.2s"/>
                 <g class="node">
                     <rect x="196" y="125" width="140" height="80" rx="14" style="stroke:#d97745"/>
-                    <rect x="210" y="143" width="10" height="10" rx="3" fill="#d97745"/>
-                    <text class="title" x="228" y="153">AI Agent</text>
-                    <text class="sub" x="210" y="173">claude &#183; qualify</text>
-                    <text class="sub" x="210" y="190">score &#183; route</text>
+                    <rect x="212" y="160" width="10" height="10" rx="3" fill="#d97745"/>
+                    <text class="title" x="230" y="170">Claude Code</text>
                 </g>
 
-                <!-- actions -->
+                <!-- targets -->
                 <g class="node">
                     <rect x="376" y="28" width="130" height="64" rx="12"/>
-                    <rect x="390" y="44" width="10" height="10" rx="3" fill="#64b5f6"/>
-                    <text class="title" x="408" y="54">GoHighLevel</text>
-                    <text class="sub" x="390" y="76">upsert contact</text>
+                    <rect x="390" y="55" width="10" height="10" rx="3" fill="#64b5f6"/>
+                    <text class="title" x="408" y="65">GoHighLevel</text>
                 </g>
                 <g class="node">
                     <rect x="376" y="133" width="130" height="64" rx="12"/>
-                    <rect x="390" y="149" width="10" height="10" rx="3" fill="#34d399"/>
-                    <text class="title" x="408" y="159">Voice AI</text>
-                    <text class="sub" x="390" y="181">call in &lt;1 min</text>
+                    <rect x="390" y="160" width="10" height="10" rx="3" fill="#34d399"/>
+                    <text class="title" x="408" y="170">Voice AI</text>
                 </g>
                 <g class="node">
                     <rect x="376" y="238" width="130" height="64" rx="12"/>
-                    <rect x="390" y="254" width="10" height="10" rx="3" fill="#a78bfa"/>
-                    <text class="title" x="408" y="264">Slack</text>
-                    <text class="sub" x="390" y="286">alert the rep</text>
+                    <rect x="390" y="265" width="10" height="10" rx="3" fill="#ff7a3d"/>
+                    <text class="title" x="408" y="275">Zapier</text>
                 </g>
             </svg>
-            <div class="flow-foot" aria-hidden="true"><span>approval gates</span><span>retries + logging</span><span>audit trail</span></div>
         </div>
         </div>
     </div>
@@ -2010,8 +1934,8 @@
             </div>
             <div class="result-card">
                 <div class="result-bars" aria-hidden="true">
-                    <span style="--h:75%"><small>Before</small></span>
-                    <span style="--h:100%"><small>After</small></span>
+                    <span style="--h:75%"></span>
+                    <span style="--h:100%"></span>
                 </div>
                 <div class="result-value">34%</div>
                 <div class="result-label">Increase in Conversion Rates</div>
@@ -3339,29 +3263,6 @@ if (heroTitle && !reduceMotion) {
         }
     });
     heroTitle.classList.add('split');
-}
-
-// Hero badge: rotate what I'm available for
-const rotator = document.getElementById('heroRotator');
-if (rotator && !reduceMotion) {
-    const words = ['AI automation', 'voice AI agents', 'MCP servers', 'RAG chatbots', 'n8n workflows', 'full-stack apps'];
-    let w = 0;
-    rotator.style.width = rotator.firstElementChild.offsetWidth + 'px';
-    setInterval(() => {
-        if (document.hidden) return;
-        w = (w + 1) % words.length;
-        const current = rotator.firstElementChild;
-        const next = document.createElement('span');
-        next.textContent = words[w];
-        next.className = 'in';
-        rotator.appendChild(next);
-        rotator.style.width = next.offsetWidth + 'px';
-        requestAnimationFrame(() => {
-            current.classList.add('out');
-            next.classList.remove('in');
-        });
-        setTimeout(() => current.remove(), 600);
-    }, 2600);
 }
 
 // Duplicate each marquee track so the loop is seamless (the copy is hidden from AT)
