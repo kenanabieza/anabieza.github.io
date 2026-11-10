@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="500" fill="#1A1D23"/>
+  <rect x="0" y="0" width="800" height="56" fill="#21252B"/>
+  <rect x="0" y="55" width="800" height="1" fill="#2D3139"/>
+  <rect x="20" y="16" width="30" height="24" rx="6" fill="#6366f1"/>
+  <text x="35" y="32" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">AI</text>
+  <text x="62" y="33" fill="#E6E8EB" font-size="15" font-weight="700">Follow-Up Agent</text>
+  <text x="200" y="33" fill="#94A3B8" font-size="12">call transcripts &#183; hourly scan &#183; human send</text>
+  <rect x="676" y="18" width="100" height="22" rx="11" fill="rgba(16,185,129,0.15)"/>
+  <circle cx="692" cy="29" r="4" fill="#34d399"/>
+  <text x="702" y="33" fill="#34d399" font-size="12" font-weight="600">live</text>
+  <rect x="24" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="40" y="99" fill="#E6E8EB" font-size="18" font-weight="700">60 days</text>
+  <text x="40" y="116" fill="#94A3B8" font-size="11">Call window</text>
+  <rect x="216" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="232" y="99" fill="#E6E8EB" font-size="18" font-weight="700">3</text>
+  <text x="232" y="116" fill="#94A3B8" font-size="11">Drafts per run</text>
+  <rect x="408" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="424" y="99" fill="#E6E8EB" font-size="18" font-weight="700">1 click</text>
+  <text x="424" y="116" fill="#94A3B8" font-size="11">To send</text>
+  <rect x="600" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="616" y="99" fill="#E6E8EB" font-size="18" font-weight="700">0</text>
+  <text x="616" y="116" fill="#94A3B8" font-size="11">Auto-sends</text>
+  <rect x="24" y="140" width="462" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="44" y="167" fill="#E6E8EB" font-size="13" font-weight="700">#lead-followups</text>
+  <text x="176" y="167" fill="#94A3B8" font-size="11">one card per no-sale</text>
+  <line x1="24" y1="182" x2="486" y2="182" stroke="#2D3139"/>
+  <text x="44" y="208" fill="#E6E8EB" font-size="12" font-weight="600">Prospect</text>
+  <text x="466" y="208" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">Jordan P. &#183; No sale</text>
+  <line x1="44" y1="218" x2="466" y2="218" stroke="#2D3139"/>
+  <text x="44" y="239" fill="#E6E8EB" font-size="12" font-weight="600">Call</text>
+  <text x="466" y="239" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">Strategy call &#183; 52 min</text>
+  <line x1="44" y1="249" x2="466" y2="249" stroke="#2D3139"/>
+  <text x="44" y="270" fill="#E6E8EB" font-size="12" font-weight="600">Text</text>
+  <text x="466" y="270" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">references 2 call moments</text>
+  <line x1="44" y1="280" x2="466" y2="280" stroke="#2D3139"/>
+  <text x="44" y="301" fill="#E6E8EB" font-size="12" font-weight="600">Email</text>
+  <text x="466" y="301" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">subject + 140 words</text>
+  <line x1="44" y1="311" x2="466" y2="311" stroke="#2D3139"/>
+  <text x="44" y="332" fill="#E6E8EB" font-size="12" font-weight="600">Checks</text>
+  <text x="466" y="332" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">passed</text>
+  <line x1="44" y1="342" x2="466" y2="342" stroke="#2D3139"/>
+  <rect x="44" y="355" width="130.8" height="26" rx="6" fill="#16a34a" stroke="#16a34a"/>
+  <text x="109.4" y="372" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Send text + email</text>
+  <rect x="182.8" y="355" width="79.6" height="26" rx="6" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="222.60000000000002" y="372" fill="#94A3B8" font-size="10" font-weight="700" text-anchor="middle">Text only</text>
+  <rect x="270.4" y="355" width="86" height="26" rx="6" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="313.4" y="372" fill="#94A3B8" font-size="10" font-weight="700" text-anchor="middle">Email only</text>
+  <rect x="364.4" y="355" width="47.6" height="26" rx="6" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="388.2" y="372" fill="#94A3B8" font-size="10" font-weight="700" text-anchor="middle">Skip</text>
+  <rect x="44" y="400" width="422" height="56" rx="8" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="60" y="422" fill="#94A3B8" font-size="11">Re-checked at click: client, opted out, DND, stage</text>
+  <text x="60" y="440" fill="#94A3B8" font-size="11">Email goes through a CRM workflow with unsubscribe</text>
+  <rect x="502" y="140" width="274" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="522" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Draft pipeline</text>
+  <line x1="502" y1="182" x2="776" y2="182" stroke="#2D3139"/>
+  <line x1="535" y1="208" x2="535" y2="424" stroke="#2D3139" stroke-width="2"/>
+  <circle cx="535" cy="208" r="7" fill="#34d399"/>
+  <text x="556" y="206" fill="#E6E8EB" font-size="12" font-weight="600">Find no-sales</text>
+  <text x="556" y="221" fill="#64748B" font-size="10">CRM stage + recorded call</text>
+  <circle cx="535" cy="262" r="7" fill="#34d399"/>
+  <text x="556" y="260" fill="#E6E8EB" font-size="12" font-weight="600">Read the transcript</text>
+  <text x="556" y="275" fill="#64748B" font-size="10">call recorder API</text>
+  <circle cx="535" cy="316" r="7" fill="#34d399"/>
+  <text x="556" y="314" fill="#E6E8EB" font-size="12" font-weight="600">Write text + email</text>
+  <text x="556" y="329" fill="#64748B" font-size="10">Claude, then validated</text>
+  <circle cx="535" cy="370" r="7" fill="#34d399"/>
+  <text x="556" y="368" fill="#E6E8EB" font-size="12" font-weight="600">Post approval card</text>
+  <text x="556" y="383" fill="#64748B" font-size="10">private Slack channel</text>
+  <circle cx="535" cy="424" r="7" fill="#fbbf24"/>
+  <text x="556" y="422" fill="#E6E8EB" font-size="12" font-weight="600">Send on click</text>
+  <text x="556" y="437" fill="#64748B" font-size="10">refused if anything changed</text>
+</svg>

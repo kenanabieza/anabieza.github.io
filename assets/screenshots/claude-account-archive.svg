@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="500" fill="#1A1D23"/>
+  <rect x="0" y="0" width="800" height="56" fill="#21252B"/>
+  <rect x="0" y="55" width="800" height="1" fill="#2D3139"/>
+  <rect x="20" y="16" width="30" height="24" rx="6" fill="#10b981"/>
+  <text x="35" y="32" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">BAK</text>
+  <text x="62" y="33" fill="#E6E8EB" font-size="15" font-weight="700">Account Archive</text>
+  <text x="196" y="33" fill="#94A3B8" font-size="12">read-only &#183; resumable &#183; verified</text>
+  <rect x="676" y="18" width="100" height="22" rx="11" fill="rgba(16,185,129,0.15)"/>
+  <circle cx="692" cy="29" r="4" fill="#34d399"/>
+  <text x="702" y="33" fill="#34d399" font-size="12" font-weight="600">verified</text>
+  <rect x="24" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="40" y="99" fill="#E6E8EB" font-size="18" font-weight="700">3,454</text>
+  <text x="40" y="116" fill="#94A3B8" font-size="11">Tasks archived</text>
+  <rect x="216" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="232" y="99" fill="#E6E8EB" font-size="18" font-weight="700">342</text>
+  <text x="232" y="116" fill="#94A3B8" font-size="11">Comments</text>
+  <rect x="408" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="424" y="99" fill="#E6E8EB" font-size="18" font-weight="700">28</text>
+  <text x="424" y="116" fill="#94A3B8" font-size="11">Attachments</text>
+  <rect x="600" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="616" y="99" fill="#E6E8EB" font-size="18" font-weight="700">exit 0</text>
+  <text x="616" y="116" fill="#94A3B8" font-size="11">Verify run</text>
+  <rect x="24" y="140" width="462" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="44" y="167" fill="#E6E8EB" font-size="13" font-weight="700">MANIFEST</text>
+  <text x="120" y="167" fill="#94A3B8" font-size="11">STATUS: COMPLETE</text>
+  <line x1="24" y1="182" x2="486" y2="182" stroke="#2D3139"/>
+  <text x="44" y="208" fill="#E6E8EB" font-size="12" font-weight="600">Lists walked</text>
+  <text x="466" y="208" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">180</text>
+  <line x1="44" y1="218" x2="466" y2="218" stroke="#2D3139"/>
+  <text x="44" y="239" fill="#E6E8EB" font-size="12" font-weight="600">Archived lists, walked both ways</text>
+  <text x="466" y="239" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="end">112 tasks found</text>
+  <line x1="44" y1="249" x2="466" y2="249" stroke="#2D3139"/>
+  <text x="44" y="270" fill="#E6E8EB" font-size="12" font-weight="600">Second enumeration</text>
+  <text x="466" y="270" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">agrees</text>
+  <line x1="44" y1="280" x2="466" y2="280" stroke="#2D3139"/>
+  <text x="44" y="301" fill="#E6E8EB" font-size="12" font-weight="600">Attachments size-checked</text>
+  <text x="466" y="301" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">28 / 28</text>
+  <line x1="44" y1="311" x2="466" y2="311" stroke="#2D3139"/>
+  <text x="44" y="332" fill="#E6E8EB" font-size="12" font-weight="600">Secret scan</text>
+  <text x="466" y="332" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">clean</text>
+  <line x1="44" y1="342" x2="466" y2="342" stroke="#2D3139"/>
+  <rect x="44" y="400" width="422" height="56" rx="8" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="60" y="422" fill="#94A3B8" font-size="11">An incomplete capture never reports success</text>
+  <text x="60" y="440" fill="#94A3B8" font-size="11">The packager refuses to zip a partial run</text>
+  <rect x="502" y="140" width="274" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="522" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Archive run</text>
+  <line x1="502" y1="182" x2="776" y2="182" stroke="#2D3139"/>
+  <line x1="535" y1="208" x2="535" y2="424" stroke="#2D3139" stroke-width="2"/>
+  <circle cx="535" cy="208" r="7" fill="#34d399"/>
+  <text x="556" y="206" fill="#E6E8EB" font-size="12" font-weight="600">Walk every list</text>
+  <text x="556" y="221" fill="#64748B" font-size="10">open, archived, closed</text>
+  <circle cx="535" cy="262" r="7" fill="#34d399"/>
+  <text x="556" y="260" fill="#E6E8EB" font-size="12" font-weight="600">Details + comments</text>
+  <text x="556" y="275" fill="#64748B" font-size="10">one task is one unit</text>
+  <circle cx="535" cy="316" r="7" fill="#34d399"/>
+  <text x="556" y="314" fill="#E6E8EB" font-size="12" font-weight="600">Download attachments</text>
+  <text x="556" y="329" fill="#64748B" font-size="10">byte size must match</text>
+  <circle cx="535" cy="370" r="7" fill="#34d399"/>
+  <text x="556" y="368" fill="#E6E8EB" font-size="12" font-weight="600">Cross-check the count</text>
+  <text x="556" y="383" fill="#64748B" font-size="10">two walks must agree</text>
+  <circle cx="535" cy="424" r="7" fill="#34d399"/>
+  <text x="556" y="422" fill="#E6E8EB" font-size="12" font-weight="600">Package for Drive</text>
+  <text x="556" y="437" fill="#64748B" font-size="10">only when verified</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="500" fill="#1A1D23"/>
+  <rect x="0" y="0" width="800" height="56" fill="#21252B"/>
+  <rect x="0" y="55" width="800" height="1" fill="#2D3139"/>
+  <rect x="20" y="16" width="30" height="24" rx="6" fill="#e07a4f"/>
+  <text x="35" y="32" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">APP</text>
+  <text x="62" y="33" fill="#E6E8EB" font-size="15" font-weight="700">Weekly KPIs</text>
+  <text x="168" y="33" fill="#94A3B8" font-size="12">Next.js &#183; Postgres &#183; client-region hosting</text>
+  <rect x="676" y="18" width="100" height="22" rx="11" fill="rgba(16,185,129,0.15)"/>
+  <circle cx="692" cy="29" r="4" fill="#34d399"/>
+  <text x="702" y="33" fill="#34d399" font-size="12" font-weight="600">live</text>
+  <rect x="24" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="40" y="99" fill="#E6E8EB" font-size="18" font-weight="700">~2.5 min</text>
+  <text x="40" y="116" fill="#94A3B8" font-size="11">Check-in filed</text>
+  <rect x="216" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="232" y="99" fill="#E6E8EB" font-size="18" font-weight="700">100</text>
+  <text x="232" y="116" fill="#94A3B8" font-size="11">Week 1 baseline</text>
+  <rect x="408" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="424" y="99" fill="#E6E8EB" font-size="18" font-weight="700">4 wk</text>
+  <text x="424" y="116" fill="#94A3B8" font-size="11">Rolling score</text>
+  <rect x="600" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="616" y="99" fill="#E6E8EB" font-size="18" font-weight="700">0</text>
+  <text x="616" y="116" fill="#94A3B8" font-size="11">Past weeks rewritten</text>
+  <rect x="24" y="140" width="462" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="44" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Weekly check-in</text>
+  <text x="176" y="167" fill="#94A3B8" font-size="11">every field starts from last week</text>
+  <line x1="24" y1="182" x2="486" y2="182" stroke="#2D3139"/>
+  <text x="44" y="208" fill="#E6E8EB" font-size="12" font-weight="600">Revenue collected</text>
+  <rect x="375.6" y="195" width="90.4" height="18" rx="9" fill="rgba(99,102,241,0.15)" stroke="#4c4fb0"/>
+  <text x="420.8" y="208" fill="#a5b4fc" font-size="9" font-weight="700" text-anchor="middle">CARRIED OVER</text>
+  <text x="365.6" y="208" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">$18,400</text>
+  <line x1="44" y1="218" x2="466" y2="218" stroke="#2D3139"/>
+  <text x="44" y="239" fill="#E6E8EB" font-size="12" font-weight="600">Owner hours</text>
+  <rect x="406.6" y="226" width="59.4" height="18" rx="9" fill="rgba(99,102,241,0.15)" stroke="#4c4fb0"/>
+  <text x="436.3" y="239" fill="#a5b4fc" font-size="9" font-weight="700" text-anchor="middle">UPDATED</text>
+  <text x="396.6" y="239" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">38</text>
+  <line x1="44" y1="249" x2="466" y2="249" stroke="#2D3139"/>
+  <text x="44" y="270" fill="#E6E8EB" font-size="12" font-weight="600">Net margin</text>
+  <rect x="375.6" y="257" width="90.4" height="18" rx="9" fill="rgba(99,102,241,0.15)" stroke="#4c4fb0"/>
+  <text x="420.8" y="270" fill="#a5b4fc" font-size="9" font-weight="700" text-anchor="middle">CARRIED OVER</text>
+  <text x="365.6" y="270" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">22%</text>
+  <line x1="44" y1="280" x2="466" y2="280" stroke="#2D3139"/>
+  <text x="44" y="301" fill="#E6E8EB" font-size="12" font-weight="600">New clients</text>
+  <rect x="406.6" y="288" width="59.4" height="18" rx="9" fill="rgba(99,102,241,0.15)" stroke="#4c4fb0"/>
+  <text x="436.3" y="301" fill="#a5b4fc" font-size="9" font-weight="700" text-anchor="middle">UPDATED</text>
+  <text x="396.6" y="301" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">2</text>
+  <line x1="44" y1="311" x2="466" y2="311" stroke="#2D3139"/>
+  <text x="44" y="332" fill="#E6E8EB" font-size="12" font-weight="600">Leads generated</text>
+  <rect x="375.6" y="319" width="90.4" height="18" rx="9" fill="rgba(99,102,241,0.15)" stroke="#4c4fb0"/>
+  <text x="420.8" y="332" fill="#a5b4fc" font-size="9" font-weight="700" text-anchor="middle">CARRIED OVER</text>
+  <text x="365.6" y="332" fill="#E6E8EB" font-size="12" font-weight="700" text-anchor="end">14</text>
+  <line x1="44" y1="342" x2="466" y2="342" stroke="#2D3139"/>
+  <text x="44" y="363" fill="#E6E8EB" font-size="12" font-weight="600">Leverage score</text>
+  <text x="466" y="363" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">112</text>
+  <line x1="44" y1="373" x2="466" y2="373" stroke="#2D3139"/>
+  <rect x="44" y="400" width="422" height="56" rx="8" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="60" y="422" fill="#94A3B8" font-size="11">Leverage score = weekly profit / owner hours</text>
+  <text x="60" y="440" fill="#94A3B8" font-size="11">History locked by Postgres triggers, not app code</text>
+  <rect x="502" y="140" width="274" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="522" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Weekly loop</text>
+  <line x1="502" y1="182" x2="776" y2="182" stroke="#2D3139"/>
+  <line x1="535" y1="208" x2="535" y2="424" stroke="#2D3139" stroke-width="2"/>
+  <circle cx="535" cy="208" r="7" fill="#34d399"/>
+  <text x="556" y="206" fill="#E6E8EB" font-size="12" font-weight="600">Sunday reminder</text>
+  <text x="556" y="221" fill="#64748B" font-size="10">email sent by a CRM workflow</text>
+  <circle cx="535" cy="262" r="7" fill="#34d399"/>
+  <text x="556" y="260" fill="#E6E8EB" font-size="12" font-weight="600">Client files the week</text>
+  <text x="556" y="275" fill="#64748B" font-size="10">pre-filled, edits only</text>
+  <circle cx="535" cy="316" r="7" fill="#34d399"/>
+  <text x="556" y="314" fill="#E6E8EB" font-size="12" font-weight="600">Score recomputed</text>
+  <text x="556" y="329" fill="#64748B" font-size="10">rolling 4-week average</text>
+  <circle cx="535" cy="370" r="7" fill="#34d399"/>
+  <text x="556" y="368" fill="#E6E8EB" font-size="12" font-weight="600">Coach notified</text>
+  <text x="556" y="383" fill="#64748B" font-size="10">one Slack card per submission</text>
+  <circle cx="535" cy="424" r="7" fill="#fbbf24"/>
+  <text x="556" y="422" fill="#E6E8EB" font-size="12" font-weight="600">History locked</text>
+  <text x="556" y="437" fill="#64748B" font-size="10">baseline and wins append-only</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="500" fill="#1A1D23"/>
+  <rect x="0" y="0" width="800" height="56" fill="#21252B"/>
+  <rect x="0" y="55" width="800" height="1" fill="#2D3139"/>
+  <rect x="20" y="16" width="30" height="24" rx="6" fill="#0ea5e9"/>
+  <text x="35" y="32" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">RPT</text>
+  <text x="62" y="33" fill="#E6E8EB" font-size="15" font-weight="700">Weekly Social Report</text>
+  <text x="238" y="33" fill="#94A3B8" font-size="12">Monday 8:00 &#183; team channel</text>
+  <rect x="676" y="18" width="100" height="22" rx="11" fill="rgba(16,185,129,0.15)"/>
+  <circle cx="692" cy="29" r="4" fill="#34d399"/>
+  <text x="702" y="33" fill="#34d399" font-size="12" font-weight="600">scheduled</text>
+  <rect x="24" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="40" y="99" fill="#E6E8EB" font-size="18" font-weight="700">6</text>
+  <text x="40" y="116" fill="#94A3B8" font-size="11">Platforms</text>
+  <rect x="216" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="232" y="99" fill="#E6E8EB" font-size="18" font-weight="700">54</text>
+  <text x="232" y="116" fill="#94A3B8" font-size="11">Posts read</text>
+  <rect x="408" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="424" y="99" fill="#E6E8EB" font-size="18" font-weight="700">+18%</text>
+  <text x="424" y="116" fill="#94A3B8" font-size="11">Reach vs last week</text>
+  <rect x="600" y="76" width="176" height="50" rx="10" fill="#21252B" stroke="#2D3139"/>
+  <text x="616" y="99" fill="#E6E8EB" font-size="18" font-weight="700">0</text>
+  <text x="616" y="116" fill="#94A3B8" font-size="11">Manual pulls</text>
+  <rect x="24" y="140" width="462" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="44" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Last 7 days</text>
+  <text x="144" y="167" fill="#94A3B8" font-size="11">week-on-week change</text>
+  <line x1="24" y1="182" x2="486" y2="182" stroke="#2D3139"/>
+  <text x="44" y="208" fill="#E6E8EB" font-size="12" font-weight="600">Instagram &#183; 12 posts</text>
+  <text x="466" y="208" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">+22%</text>
+  <line x1="44" y1="218" x2="466" y2="218" stroke="#2D3139"/>
+  <text x="44" y="239" fill="#E6E8EB" font-size="12" font-weight="600">Facebook &#183; 11 posts</text>
+  <text x="466" y="239" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">+9%</text>
+  <line x1="44" y1="249" x2="466" y2="249" stroke="#2D3139"/>
+  <text x="44" y="270" fill="#E6E8EB" font-size="12" font-weight="600">LinkedIn &#183; 9 posts</text>
+  <text x="466" y="270" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">+31%</text>
+  <line x1="44" y1="280" x2="466" y2="280" stroke="#2D3139"/>
+  <text x="44" y="301" fill="#E6E8EB" font-size="12" font-weight="600">TikTok &#183; 8 posts</text>
+  <text x="466" y="301" fill="#f87171" font-size="12" font-weight="700" text-anchor="end">-4%</text>
+  <line x1="44" y1="311" x2="466" y2="311" stroke="#2D3139"/>
+  <text x="44" y="332" fill="#E6E8EB" font-size="12" font-weight="600">Threads &#183; 9 posts</text>
+  <text x="466" y="332" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">+12%</text>
+  <line x1="44" y1="342" x2="466" y2="342" stroke="#2D3139"/>
+  <text x="44" y="363" fill="#E6E8EB" font-size="12" font-weight="600">YouTube &#183; 5 posts</text>
+  <text x="466" y="363" fill="#34d399" font-size="12" font-weight="700" text-anchor="end">+6%</text>
+  <line x1="44" y1="373" x2="466" y2="373" stroke="#2D3139"/>
+  <rect x="44" y="400" width="422" height="56" rx="8" fill="#1A1D23" stroke="#2D3139"/>
+  <text x="60" y="422" fill="#94A3B8" font-size="11">What worked: story-led reels with a first-line hook</text>
+  <text x="60" y="440" fill="#94A3B8" font-size="11">Try next: turn the top reel into a carousel</text>
+  <rect x="502" y="140" width="274" height="336" rx="12" fill="#21252B" stroke="#2D3139"/>
+  <text x="522" y="167" fill="#E6E8EB" font-size="13" font-weight="700">Monday job</text>
+  <line x1="502" y1="182" x2="776" y2="182" stroke="#2D3139"/>
+  <line x1="535" y1="208" x2="535" y2="424" stroke="#2D3139" stroke-width="2"/>
+  <circle cx="535" cy="208" r="7" fill="#34d399"/>
+  <text x="556" y="206" fill="#E6E8EB" font-size="12" font-weight="600">Pull platform totals</text>
+  <text x="556" y="221" fill="#64748B" font-size="10">CRM statistics API</text>
+  <circle cx="535" cy="262" r="7" fill="#34d399"/>
+  <text x="556" y="260" fill="#E6E8EB" font-size="12" font-weight="600">Pull the post list</text>
+  <text x="556" y="275" fill="#64748B" font-size="10">likes, comments, shares</text>
+  <circle cx="535" cy="316" r="7" fill="#34d399"/>
+  <text x="556" y="314" fill="#E6E8EB" font-size="12" font-weight="600">Write the notes</text>
+  <text x="556" y="329" fill="#64748B" font-size="10">Claude: worked, didn't, next</text>
+  <circle cx="535" cy="370" r="7" fill="#34d399"/>
+  <text x="556" y="368" fill="#E6E8EB" font-size="12" font-weight="600">Post to Slack</text>
+  <text x="556" y="383" fill="#64748B" font-size="10">falls back to a health alert</text>
+  <circle cx="535" cy="424" r="7" fill="#fbbf24"/>
+  <text x="556" y="422" fill="#E6E8EB" font-size="12" font-weight="600">Phase 2: watch time</text>
+  <text x="556" y="437" fill="#64748B" font-size="10">Graph API, owner's own app</text>
+</svg>

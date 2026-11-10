@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f8fafc"/>
+  <rect width="800" height="48" fill="#1e3a5f"/>
+  <circle cx="16" cy="24" r="5" fill="#ff5f57"/>
+  <circle cx="34" cy="24" r="5" fill="#febc2e"/>
+  <circle cx="52" cy="24" r="5" fill="#28c840"/>
+  <text x="80" y="28" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">GoHighLevel</text>
+  <text x="400" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#8ab4e8">Contacts &#183; Custom Objects</text>
+  <rect x="0" y="48" width="800" height="42" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="74" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Custom Objects</text>
+  <text x="140.39999999999998" y="74" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#3b82f6">Records</text>
+  <line x1="137.39999999999998" y1="86" x2="185.39999999999998" y2="86" stroke="#3b82f6" stroke-width="2"/>
+  <text x="210.39999999999998" y="74" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#64748b">Forms</text>
+  <text x="268.4" y="74" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#64748b">Associations</text>
+  <text x="40" y="118" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#0f172a">Client Revenue Object</text>
+  <rect x="291.2" y="104" width="79.4" height="18" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="330.9" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#1e40af">VALIDATED</text>
+  <text x="40" y="136" font-family="Inter,sans-serif" font-size="10" fill="#64748b">A spreadsheet database moved into a CRM custom object</text>
+  <rect x="40" y="152" width="384" height="304" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="64" y="168" width="336" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <rect x="80" y="179" width="26" height="26" rx="6" fill="#3b82f6"/>
+  <text x="93" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="118" y="189" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Export everything first</text>
+  <text x="118" y="204" font-family="Inter,sans-serif" font-size="10" fill="#64748b">source left untouched</text>
+  <line x1="232" y1="216" x2="232" y2="230" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="230" width="336" height="48" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="80" y="241" width="26" height="26" rx="6" fill="#0ea5e9"/>
+  <text x="93" y="258" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="118" y="251" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Clean and match</text>
+  <text x="118" y="266" font-family="Inter,sans-serif" font-size="10" fill="#64748b">82 typed names to 59 clients</text>
+  <line x1="232" y1="278" x2="232" y2="292" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="292" width="336" height="48" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="80" y="303" width="26" height="26" rx="6" fill="#8b5cf6"/>
+  <text x="93" y="320" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="118" y="313" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Dry run, then import</text>
+  <text x="118" y="328" font-family="Inter,sans-serif" font-size="10" fill="#64748b">idempotent and collision-safe</text>
+  <line x1="232" y1="340" x2="232" y2="354" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="354" width="336" height="48" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="80" y="365" width="26" height="26" rx="6" fill="#64748b"/>
+  <text x="93" y="382" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="118" y="375" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Form writes the object</text>
+  <text x="118" y="390" font-family="Inter,sans-serif" font-size="10" fill="#64748b">linked by email, not by name</text>
+  <rect x="64" y="420" width="336" height="24" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="232" y="436" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#166534">Re-runnable validator, every check green</text>
+  <rect x="440" y="152" width="320" height="184" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <text x="460" y="176" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Import result</text>
+  <text x="460" y="192" font-family="Inter,sans-serif" font-size="10" fill="#64748b">checked against the source export</text>
+  <text x="460" y="216" font-family="Inter,sans-serif" font-size="11" fill="#0f172a">Records</text>
+  <text x="740" y="216" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">124</text>
+  <line x1="460" y1="223" x2="740" y2="223" stroke="#f1f5f9"/>
+  <text x="460" y="238" font-family="Inter,sans-serif" font-size="11" fill="#0f172a">Clients</text>
+  <text x="740" y="238" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0f172a">28</text>
+  <line x1="460" y1="245" x2="740" y2="245" stroke="#f1f5f9"/>
+  <text x="460" y="260" font-family="Inter,sans-serif" font-size="11" fill="#0f172a">Duplicate clusters merged</text>
+  <text x="740" y="260" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#16a34a">~20</text>
+  <line x1="460" y1="267" x2="740" y2="267" stroke="#f1f5f9"/>
+  <text x="460" y="282" font-family="Inter,sans-serif" font-size="11" fill="#0f172a">Unmatched records</text>
+  <text x="740" y="282" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#16a34a">0</text>
+  <line x1="460" y1="289" x2="740" y2="289" stroke="#f1f5f9"/>
+  <text x="460" y="304" font-family="Inter,sans-serif" font-size="11" fill="#0f172a">Validator</text>
+  <text x="740" y="304" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#16a34a">pass</text>
+  <rect x="440" y="348" width="320" height="108" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <text x="460" y="372" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Going forward</text>
+  <rect x="460" y="384" width="94.4" height="26" rx="6" fill="#16a34a" stroke="#16a34a"/>
+  <text x="507.2" y="401" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">Auto-linked</text>
+  <rect x="562.4" y="384" width="113.60000000000001" height="26" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="619.1999999999999" y="401" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#64748b">Parallel month</text>
+  <text x="460" y="430" font-family="Inter,sans-serif" font-size="10" fill="#64748b">Clients submit monthly revenue through a form</text>
+  <text x="460" y="444" font-family="Inter,sans-serif" font-size="10" fill="#64748b">that attaches to their own contact record.</text>
+</svg>

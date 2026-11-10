@@ -1981,8 +1981,8 @@
             <div class="tool-card" style="--tool-color: linear-gradient(135deg, #2196f3, #1565c0);">
                 <div class="tool-icon" style="background: linear-gradient(135deg, #2196f3, #1565c0);">GHL</div>
                 <h3>GoHighLevel</h3>
-                <p>All-in-one marketing platform. Funnel building, pipeline management, SMS/email campaigns, and booking automation.</p>
-                <span class="tool-level">Proficient &middot; 15+ Funnels</span>
+                <p>All-in-one CRM and marketing platform. Funnels and websites, pipelines, SMS/email campaigns, booking, payments and contracts, Conversation AI, and custom objects.</p>
+                <span class="tool-level">Advanced &middot; 25+ Workflows</span>
             </div>
             <div class="tool-card" style="--tool-color: linear-gradient(135deg, #10b981, #06b6d4);">
                 <div class="tool-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
@@ -2074,7 +2074,105 @@
 
         <div class="projects-grid stagger" id="projectsGrid">
 
-            <!-- Claude Code: Slack-Triggered Content Agent -->
+            <!-- Claude Code: Client KPI Tracking Web App -->
+            <div class="project-card" data-category="claude" data-stack="fullstack">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/claude-kpi-app.svg?v=1" alt="KPI app console showing a weekly check-in with fields carried over from last week, a leverage score, and the weekly reminder and notification loop">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-fullstack">Full-Stack</span>
+                        <span class="project-tag tag-claude">Claude Code</span>
+                        <span class="project-tag tag-nextjs">Next.js</span>
+                    </div>
+                    <h3 class="project-title">Client KPI Tracking Web App</h3>
+                    <p class="project-desc">A web app that a business coaching company's clients log into every week to file their numbers, built from the owner's one-file prototype into a real product. Every check-in field starts from last week's value, so filing takes minutes, and a leverage score (weekly profit per owner hour, rolling four weeks against a locked week-one baseline) is computed live. History is protected in the database with Postgres triggers rather than app code, and the cost base is versioned per week so a change never rewrites past scores. A Sunday reminder and a Slack card on every submission keep clients and coaches in the loop. Next.js, Drizzle and managed Postgres hosted in the client's own region, with hand-rolled argon2id auth and self-serve password reset.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">Check-in in ~2.5 min</span>
+                        <span class="project-metric">Live with paying clients</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- Claude Code: Post-Call Follow-Up Agent -->
+            <div class="project-card" data-category="claude">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/claude-followup-agent.svg?v=1" alt="Follow-up agent console showing a Slack approval card for a prospect with send buttons, beside the draft pipeline from call transcript to send">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-claude">Claude Code</span>
+                        <span class="project-tag tag-agentic">Agentic AI</span>
+                        <span class="project-tag tag-ai">Sales Ops</span>
+                    </div>
+                    <h3 class="project-title">Post-Call Follow-Up Agent</h3>
+                    <p class="project-desc">For prospects who had a sales call and didn't buy, an hourly job pulls the recorded call transcript, has Claude write a personal text and email that reference what was actually said, and posts each pair to a private Slack channel as a card with Send, Text only, Email only and Skip buttons. Only approved people can send, and the prospect is re-checked at the moment of the click, so anyone who has since bought, opted out or moved stage is refused. Email goes out through the CRM's own workflow, so the unsubscribe link is always attached.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">Written from the call</span>
+                        <span class="project-metric">One click to send</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- Claude Code: Weekly Social Analytics Report -->
+            <div class="project-card" data-category="claude">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/claude-social-report.svg?v=1" alt="Weekly social report console showing week-on-week change per platform and AI-written notes, beside the Monday job steps">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-claude">Claude Code</span>
+                        <span class="project-tag tag-ai">Analytics</span>
+                        <span class="project-tag tag-infra">Node</span>
+                    </div>
+                    <h3 class="project-title">Weekly Social Media Analytics Report</h3>
+                    <p class="project-desc">Replaces a VA's weekly manual pull from each platform's dashboard. Every Monday morning a scheduled job reads the week's totals and per-post engagement across six platforms through official APIs, and Claude writes a short note on what worked, what didn't and what to try next, posted straight into the team's Slack channel. It is built never to go silent: if the post fails, an alert falls back to a health channel. Chosen over a browser-driving agent that would have scraped a logged-in account against the platform's terms.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">6 platforms, every Monday</span>
+                        <span class="project-metric">Zero manual pulls</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- Claude Code: Verified Account Archives -->
+            <div class="project-card" data-category="claude">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/claude-account-archive.svg?v=1" alt="Archive console showing a complete manifest with tasks, comments and attachments verified, beside the archive run steps">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-claude">Claude Code</span>
+                        <span class="project-tag tag-infra">Infra</span>
+                    </div>
+                    <h3 class="project-title">Verified Archives Before a Tool Cancellation</h3>
+                    <p class="project-desc">A business wanted to cancel its project-management tool and asked whether the data was safe. I built a resumable, read-only archive of the whole workspace (every task, custom field, comment and downloaded attachment) plus a matching backup of the CRM account, each with a manifest that opens with a pass or fail verdict. Two structurally different enumerations must agree before it passes, which caught a real trap: archived lists queried the obvious way return nothing, and that would have silently dropped two complete past-client files. The cancellation waited on this sign-off.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">3,454 tasks archived</span>
+                        <span class="project-metric">Fails loudly, never partially</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- Claude Code: Claude Skills Pack -->
+            <div class="project-card" data-category="claude">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/claude-skills-pack.svg?v=1" alt="Skills pack console listing three Claude skills and a shared brand file, beside the build steps including a leak scan">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-claude">Claude Code</span>
+                        <span class="project-tag tag-agentic">Agentic AI</span>
+                    </div>
+                    <h3 class="project-title">Claude Skills Pack for Coaching Clients</h3>
+                    <p class="project-desc">Turned a coaching business's own internal procedures into three Claude skills its clients can install in their own Claude: a carousel writer, a podcast email writer, and a sales-call reviewer that scores each stage and names the top three fixes. They are instructions only, so one file works in both claude.ai and Claude Code, and the build script refuses to package anything containing a token, an account ID, an internal server name or a local path. Each skill was tested by a fresh agent that saw nothing but the skill files.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">3 skills, one brand file</span>
+                        <span class="project-metric">Leak-checked build</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- Claude Code: Slack-Triggered Content Agent -->
             <div class="project-card" data-category="claude">
                 <div class="project-screenshot">
                     <img src="assets/screenshots/claude-slack-content-agent.svg?v=1" alt="Agent console showing a Slack channel where a pasted transcript becomes a verified draft, beside the job pipeline stages">
@@ -2268,6 +2366,139 @@
                     <div class="project-metrics">
                         <span class="project-metric">8-stage agent pipeline</span>
                         <span class="project-metric">Ticket &rarr; production</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: AI Appointment Setter -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-ai-setter.svg?v=1" alt="GoHighLevel workflow that texts applicants who have not booked, beside the AI setter's knowledge base and a suggested reply awaiting approval">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-ai">Conversation AI</span>
+                    </div>
+                    <h3 class="project-title">AI Appointment Setter</h3>
+                    <p class="project-desc">Applicants who fill in the application but don't book a call get a text three minutes later from a Conversation AI agent trained on the owner's own call script, offer document and objection handling. It keeps the conversation going, books qualified people straight into the sales calendar, and hands anything off-script back to the owner. Tag guards keep it away from anyone already booked, disqualified, or being handled by a person, and it went live in suggestive mode so every reply was reviewed before autopilot.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">First text in 3 min</span>
+                        <span class="project-metric">Books into the CRM calendar</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Application-to-Call Booking Automation -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-booking-flow.svg?v=1" alt="GoHighLevel workflow from application webhook to booking link, value emails, reminders and no-show path, beside the pipeline stages that move automatically">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-ai">Typeform + Calendly</span>
+                    </div>
+                    <h3 class="project-title">Application-to-Call Booking Automation</h3>
+                    <p class="project-desc">The full path from application to a held sales call for a coaching business. A Typeform webhook creates the contact and opens the deal, a booking link goes out within a minute, and at the booking step the page swaps the form for the CRM's own calendar so setters see every call. Booked prospects get six value emails timed around the call, confirmation and reminder texts, and a no-show path, while cancellations, reschedules and no-shows all move the deal on their own. Unqualified applicants are routed to a short discovery-call path instead of the main pitch.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">Booking link in 1 min</span>
+                        <span class="project-metric">Reschedule-safe sequences</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Payment-to-Onboarding Automation -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-onboarding.svg?v=1" alt="GoHighLevel workflow from payment received to deal closed, contract sent and new client tagged, beside the live payment options and the welcome email">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-stripe">Stripe</span>
+                    </div>
+                    <h3 class="project-title">Payment-to-Onboarding Automation</h3>
+                    <p class="project-desc">From payment link to welcome email with nobody touching it. Nine Stripe payment links cover the pay-in-full and payment-plan options for two programs. A payment moves the deal to Closed / Won with the plan and cash collected, sends the right 6 or 12 month contract, and a signed contract tags the new client, enrols them in the KPI tracking app, and sends the welcome email with the community invite and onboarding-call booking link. Built as drafts, reviewed step by step, and switched on after the owner's own test payment.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">9 payment options</span>
+                        <span class="project-metric">Payment to welcome, hands-free</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Check-In System Moved Into the CRM -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-checkin-migration.svg?v=1" alt="GoHighLevel check-in workflow writing a custom object record each week, beside a client health panel grouped by weeks since the last check-in">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-ai">Data Migration</span>
+                    </div>
+                    <h3 class="project-title">Client Check-In System Moved Into the CRM</h3>
+                    <p class="project-desc">A coaching business ran weekly client check-ins in a project-management tool, and half its clients had quietly stopped submitting. I moved the form into the CRM as a custom object (one record per client per week, so trends survive), migrated 203 past check-ins with the coach notes, and rebuilt the reminder and submission workflows. A Monday digest now posts who is slipping, who has gone quiet and who never started, and a nightly job files coaching-call recaps as contact notes so nobody copies them by hand.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">203 check-ins migrated</span>
+                        <span class="project-metric">Weekly at-risk list</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Revenue Tracker Migration -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-revenue-object.svg?v=1" alt="GoHighLevel custom object migration steps from export to validated import, beside the import result and the new submission form">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-ai">Data Migration</span>
+                    </div>
+                    <h3 class="project-title">Revenue Tracker Migration to a CRM Custom Object</h3>
+                    <p class="project-desc">Moved a coaching business's monthly client revenue tracker out of a paid spreadsheet database and into a CRM custom object, so the extra subscription could be cancelled. Everything was exported before anything was touched, then messy free-text data was cleaned (82 typed names collapsing to 59 clients) and matched to contacts, with a dry run before an idempotent import. A new form writes straight to the object and links by email instead of name, which fixed the duplicate-name problem at the source, and a re-runnable validator proves the data still adds up.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">124 records, 28 clients</span>
+                        <span class="project-metric">Re-runnable validator</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Custom-Coded Websites -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-websites.svg?v=1" alt="Site builder view of a custom-code website build pipeline, beside the three sites built and a zero-difference live check">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-fullstack">HTML/CSS/JS</span>
+                    </div>
+                    <h3 class="project-title">Custom-Coded Websites on No-Code Builders</h3>
+                    <p class="project-desc">Three business websites (a coaching company, a fitness studio and an online health program store), designed and built locally, then pasted into GoHighLevel and systeme.io as custom code. A build step refuses unresolved placeholders and off-brand punctuation, scoped CSS beats the builder's own injected styles, and verification scripts compare every live page with the local build word for word, so a redesign can never quietly change the copy. Each launch kept the previous site ready for a one-setting rollback.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">24 pages, 3 sites</span>
+                        <span class="project-metric">Verified word for word</span>
+                    </div>
+                </div>
+            </div>
+
+<!-- GoHighLevel: Funnel and Nurture Migration -->
+            <div class="project-card" data-category="ghl">
+                <div class="project-screenshot">
+                    <img src="assets/screenshots/ghl-platform-migration.svg?v=1" alt="systeme.io workflow view of a rebuilt 12-day lead nurture, beside a checklist of everything moved across from the old CRM">
+                </div>
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="project-tag tag-ghl">GoHighLevel</span>
+                        <span class="project-tag tag-ai">systeme.io</span>
+                    </div>
+                    <h3 class="project-title">Funnel and Nurture Migration to systeme.io</h3>
+                    <p class="project-desc">When a fitness studio left GoHighLevel, I captured its automations read-only and rebuilt them in systeme.io: a 12-day lead nurture with texts, seven emails and an owner alert, a booked-call workflow that stops it, SMS reminders before each call, and an opt-in landing page that replaced the ad lead form and removed the need for Zapier. Email sending stayed blocked until I traced it, with the platform's support team, to a DMARC record missing its reporting address. A small form bridge lets a custom-styled form submit through a hidden native form and trusts only the platform's own response.</p>
+                    <div class="project-metrics">
+                        <span class="project-metric">12-day nurture rebuilt</span>
+                        <span class="project-metric">Nothing lost in the move</span>
                     </div>
                 </div>
             </div>
@@ -2821,6 +3052,40 @@
             <div class="section-label">Deep Dives</div>
             <h2 class="section-title">Detailed Case Studies</h2>
             <p class="section-subtitle">The full story behind some of my most impactful projects</p>
+        </div>
+
+        <!-- Case Study: Coaching business sales and delivery -->
+        <div class="case-study-card fade-in">
+            <div class="case-header">
+                <h3 class="case-title">Coaching Business: Application to Client, Automated</h3>
+                <div class="case-tags">
+                    <span class="case-tag">GoHighLevel</span>
+                    <span class="case-tag">Claude</span>
+                    <span class="case-tag">Next.js</span>
+                    <span class="case-tag">Stripe</span>
+                    <span class="case-tag">Typeform</span>
+                    <span class="case-tag">Slack</span>
+                </div>
+            </div>
+            <p style="color:var(--text-muted); margin-bottom:24px;">Business Coaching &middot; Founder-Led Sales</p>
+            <div class="case-grid">
+                <div class="case-block">
+                    <h4>The Challenge</h4>
+                    <p>A founder-led coaching business was running sales and delivery by hand. The founder texted every applicant himself, booking links and reminders were manual, payments still ran through an older brand's Stripe account with no contract or onboarding sequence behind them, and client progress lived in a project tool most clients had stopped updating. A VA spent around ten hours a week turning content into social posts.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Solution</h4>
+                    <p>Built the whole path on GoHighLevel plus one small always-on server: an application flow that sends a booking link within a minute, an AI appointment setter for people who don't book, value emails and reminders around every call, a post-call follow-up agent that drafts from the call transcript for one-click approval, payment links that trigger the contract, client tag and welcome email, and a custom KPI web app clients use every week. Every send that can't be undone sits behind a human approval.</p>
+                </div>
+                <div class="case-results">
+                    <div class="case-metric">Booking link sent within 1 minute</div>
+                    <div class="case-metric">AI setter texts non-bookers within 3 minutes</div>
+                    <div class="case-metric">Payment to welcome email with no manual steps</div>
+                    <div class="case-metric">Weekly KPI check-in filed in ~2.5 minutes</div>
+                    <div class="case-metric">~10 hrs/week of VA content work removed</div>
+                    <div class="case-metric">Every irreversible send behind a human click</div>
+                </div>
+            </div>
         </div>
 
         <!-- Case Study 1 -->
